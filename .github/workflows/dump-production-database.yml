@@ -20,6 +20,9 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Link to the project
+      - uses: supabase/setup-cli@v3
+        with:
+          version: v2.stable
         run: npx supabase link --project-ref $SUPABASE_PRODUCTION_PROJECT_ID
 
       - name: Create db-backup folder
