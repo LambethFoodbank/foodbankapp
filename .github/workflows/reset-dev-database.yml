@@ -22,6 +22,6 @@ jobs:
           version: v2.stable
 
       - name: Link to the project
-        run: npx supabase link --project-ref $SUPABASE_DEV_PROJECT_ID
+        run: supabase link --project-ref $SUPABASE_DEV_PROJECT_ID
       - name: Reset data in database
-        run: npx supabase db reset --linked
+        run: supabase db reset --linked

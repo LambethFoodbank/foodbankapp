@@ -19,23 +19,25 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
-      - name: Link to the project
-      - uses: supabase/setup-cli@v3
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
         with:
           version: v2.stable
-        run: npx supabase link --project-ref $SUPABASE_DEV_PROJECT_ID
+
+      - name: Link to the project
+        run: supabase link --project-ref $SUPABASE_DEV_PROJECT_ID
 
       - name: Create db-backup folder
         run: mkdir db-backup
 
       - name: Dump schema
-        run: npx supabase db dump -f db-backup/schema.sql
+        run: supabase db dump -f db-backup/schema.sql
 
       - name: Dump roles
-        run: npx supabase db dump --role-only -f db-backup/role.sql
+        run: supabase db dump --role-only -f db-backup/role.sql
 
       - name: Dump data
-        run: npx supabase db dump --data-only -f db-backup/data.sql
+        run: supabase db dump --data-only -f db-backup/data.sql
 
       - name: Save files as artifacts
         uses: actions/upload-artifact@v4

@@ -27,8 +27,8 @@ jobs:
           version: v2.stable
 
       - name: Link to the project
-        run: npx supabase link --project-ref $SUPABASE_DEV_PROJECT_ID
+        run: supabase link --project-ref $SUPABASE_DEV_PROJECT_ID
       - name: Dry run the migration
-        run: npx supabase db push --dry-run --include-all
+        run: supabase db push --dry-run --include-all
       - name: Apply the migration
-        run: npx supabase db push --include-all
+        run: supabase db push --include-all

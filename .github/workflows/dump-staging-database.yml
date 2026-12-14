@@ -19,23 +19,25 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
-      - name: Link to the project
-      - uses: supabase/setup-cli@v3
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
         with:
           version: v2.stable
-        run: npx supabase link --project-ref $SUPABASE_STAGING_PROJECT_ID
+
+      - name: Link to the project
+        run: supabase link --project-ref $SUPABASE_STAGING_PROJECT_ID
 
       - name: Create db-backup folder
         run: mkdir db-backup db-backup-unencrypted
 
       - name: Dump schema
-        run: npx supabase db dump -f db-backup/schema.sql
+        run: supabase db dump -f db-backup/schema.sql
 
       - name: Dump roles
-        run: npx supabase db dump --role-only -f db-backup/role.sql
+        run: supabase db dump --role-only -f db-backup/role.sql
 
       - name: Dump data
-        run: npx supabase db dump --data-only -f db-backup-unencrypted/data.sql
+        run: supabase db dump --data-only -f db-backup-unencrypted/data.sql
 
       - name: Encrypt data
         run: gpg --symmetric --cipher-algo AES256 --passphrase "$BACKUP_ENCRYPTION_PASSPHRASE" --batch --output db-backup/data.sql.gpg db-backup-unencrypted/data.sql
