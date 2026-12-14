@@ -27,7 +27,7 @@ jobs:
           version: v2.stable
 
       - name: Link to the project
-        run: npx supabase link --project-ref $SUPABASE_DEV_PROJECT_ID
+        run: supabase link --project-ref $SUPABASE_DEV_PROJECT_ID
 
       - name: Deploy edge functions
-        run: npx supabase functions deploy
+        run: supabase functions deploy

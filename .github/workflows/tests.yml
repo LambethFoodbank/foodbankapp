@@ -27,8 +27,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: v2.stable
+
       - name: Start local Supabase instance
-        run: npx supabase start
+        run: supabase start
 
       - name: Create users for the local Supabase instance
         run: npx ts-node supabase/tools/createUserForEachRole.ts
