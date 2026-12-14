@@ -28,11 +28,11 @@ const getAllClientParcelsStats = async (
     parcelIdList: string[]
 ): Promise<{ data: ParcelStatsInfo[]; error: ClientParcelStatsError | null }> => {
     const { data, error } = await supabase
-        .from("parcels_events")
+        .from("parcels_latest_events")
         .select(
             `
-            last_event_timestamp,
-            last_event_is_successfully_completed
+            last_event_timestamp:event_timestamp,
+            last_event_is_successfully_completed:is_successfully_completed
             `
         )
         .in("parcel_id", parcelIdList);

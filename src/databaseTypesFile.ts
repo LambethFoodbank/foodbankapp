@@ -93,12 +93,6 @@ isOneToOne: false
       foreignKeyName: "public_audit_log_parcel_id_fkey"
       columns: ["parcel_id"]
 isOneToOne: false
-      referencedRelation: "parcels_events"
-      referencedColumns: ["parcel_id"]
-    },{
-      foreignKeyName: "public_audit_log_parcel_id_fkey"
-      columns: ["parcel_id"]
-isOneToOne: false
       referencedRelation: "parcels_plus"
       referencedColumns: ["parcel_id"]
     },{
@@ -223,12 +217,6 @@ isOneToOne: false
       foreignKeyName: "public_events_parcel_id_fkey"
       columns: ["parcel_id"]
 isOneToOne: false
-      referencedRelation: "parcels_events"
-      referencedColumns: ["parcel_id"]
-    },{
-      foreignKeyName: "public_events_parcel_id_fkey"
-      columns: ["parcel_id"]
-isOneToOne: false
       referencedRelation: "parcels_plus"
       referencedColumns: ["parcel_id"]
     }
@@ -280,6 +268,32 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"parcels_latest_events": {
+                  Row: {
+                    "event_data": string | null,"event_id": string,"event_name": string,"event_timestamp": string,"is_successfully_completed": boolean,"parcel_id": string,"workflow_order": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "event_data"?: string | null,"event_id": string,"event_name": string,"event_timestamp": string,"is_successfully_completed": boolean,"parcel_id": string,"workflow_order": number
+                  }
+                  Update: {
+                    "event_data"?: string | null,"event_id"?: string,"event_name"?: string,"event_timestamp"?: string,"is_successfully_completed"?: boolean,"parcel_id"?: string,"workflow_order"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "parcels_latest_events_parcel_id_fkey"
+      columns: ["parcel_id"]
+isOneToOne: true
+      referencedRelation: "parcels"
+      referencedColumns: ["primary_key"]
+    },{
+      foreignKeyName: "parcels_latest_events_parcel_id_fkey"
+      columns: ["parcel_id"]
+isOneToOne: false
+      referencedRelation: "parcels_plus"
+      referencedColumns: ["parcel_id"]
+    }
                   ]
                 },"parcels": {
                   Row: {
@@ -454,12 +468,6 @@ isOneToOne: false
       foreignKeyName: "public_audit_log_parcel_id_fkey"
       columns: ["parcel_id"]
 isOneToOne: false
-      referencedRelation: "parcels_events"
-      referencedColumns: ["parcel_id"]
-    },{
-      foreignKeyName: "public_audit_log_parcel_id_fkey"
-      columns: ["parcel_id"]
-isOneToOne: false
       referencedRelation: "parcels_plus"
       referencedColumns: ["parcel_id"]
     },{
@@ -524,20 +532,6 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "clients"
       referencedColumns: ["family_id"]
-    }
-                  ]
-                },"parcels_events": {
-                  Row: {
-                    "last_event_data": string | null,"last_event_is_successfully_completed": boolean | null,"last_event_name": string | null,"last_event_timestamp": string | null,"last_event_workflow_order": number | null,"parcel_id": string
-                  }
-                  ComputedFields: never
-                  Relationships: [
-                    {
-      foreignKeyName: "public_events_new_parcel_status_fkey"
-      columns: ["last_event_name"]
-isOneToOne: false
-      referencedRelation: "status_order"
-      referencedColumns: ["event_name"]
     }
                   ]
                 },"parcels_plus": {
