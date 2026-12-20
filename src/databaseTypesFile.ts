@@ -93,12 +93,6 @@ isOneToOne: false
       foreignKeyName: "public_audit_log_parcel_id_fkey"
       columns: ["parcel_id"]
 isOneToOne: false
-      referencedRelation: "parcels_events"
-      referencedColumns: ["parcel_id"]
-    },{
-      foreignKeyName: "public_audit_log_parcel_id_fkey"
-      columns: ["parcel_id"]
-isOneToOne: false
       referencedRelation: "parcels_plus"
       referencedColumns: ["parcel_id"]
     },{
@@ -223,12 +217,6 @@ isOneToOne: false
       foreignKeyName: "public_events_parcel_id_fkey"
       columns: ["parcel_id"]
 isOneToOne: false
-      referencedRelation: "parcels_events"
-      referencedColumns: ["parcel_id"]
-    },{
-      foreignKeyName: "public_events_parcel_id_fkey"
-      columns: ["parcel_id"]
-isOneToOne: false
       referencedRelation: "parcels_plus"
       referencedColumns: ["parcel_id"]
     }
@@ -323,6 +311,32 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "packing_slots"
       referencedColumns: ["primary_key"]
+    }
+                  ]
+                },"parcels_latest_events": {
+                  Row: {
+                    "event_data": string | null,"event_id": string,"event_name": string,"event_timestamp": string,"is_successfully_completed": boolean,"parcel_id": string,"workflow_order": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "event_data"?: string | null,"event_id": string,"event_name": string,"event_timestamp": string,"is_successfully_completed": boolean,"parcel_id": string,"workflow_order": number
+                  }
+                  Update: {
+                    "event_data"?: string | null,"event_id"?: string,"event_name"?: string,"event_timestamp"?: string,"is_successfully_completed"?: boolean,"parcel_id"?: string,"workflow_order"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "parcels_latest_events_parcel_id_fkey"
+      columns: ["parcel_id"]
+isOneToOne: true
+      referencedRelation: "parcels"
+      referencedColumns: ["primary_key"]
+    },{
+      foreignKeyName: "parcels_latest_events_parcel_id_fkey"
+      columns: ["parcel_id"]
+isOneToOne: true
+      referencedRelation: "parcels_plus"
+      referencedColumns: ["parcel_id"]
     }
                   ]
                 },"profiles": {
@@ -454,12 +468,6 @@ isOneToOne: false
       foreignKeyName: "public_audit_log_parcel_id_fkey"
       columns: ["parcel_id"]
 isOneToOne: false
-      referencedRelation: "parcels_events"
-      referencedColumns: ["parcel_id"]
-    },{
-      foreignKeyName: "public_audit_log_parcel_id_fkey"
-      columns: ["parcel_id"]
-isOneToOne: false
       referencedRelation: "parcels_plus"
       referencedColumns: ["parcel_id"]
     },{
@@ -526,33 +534,13 @@ isOneToOne: false
       referencedColumns: ["family_id"]
     }
                   ]
-                },"parcels_events": {
-                  Row: {
-                    "last_event_data": string | null,"last_event_is_successfully_completed": boolean | null,"last_event_name": string | null,"last_event_timestamp": string | null,"last_event_workflow_order": number | null,"parcel_id": string
-                  }
-                  ComputedFields: never
-                  Relationships: [
-                    {
-      foreignKeyName: "public_events_new_parcel_status_fkey"
-      columns: ["last_event_name"]
-isOneToOne: false
-      referencedRelation: "status_order"
-      referencedColumns: ["event_name"]
-    }
-                  ]
                 },"parcels_plus": {
                   Row: {
                     "client_additional_phone_numbers_text": string | null,"client_address_postcode": string | null,"client_delivery_instructions": string | null,"client_email": string | null,"client_full_name": string | null,"client_id": string | null,"client_is_active": boolean | null,"client_phone_number": string | null,"collection_centre_acronym": string | null,"collection_centre_name": string | null,"collection_datetime": string | null,"created_at": string,"family_count": number | null,"flagged_for_attention": boolean | null,"is_deliverable": boolean | null,"is_delivery": boolean | null,"last_status_event_data": string | null,"last_status_event_name": string | null,"last_status_is_successfully_completed": boolean | null,"last_status_timestamp": string | null,"last_status_workflow_order": number | null,"list_type": Database["public"]['Enums']["list_type"],"packing_date": string | null,"packing_slot_name": string | null,"packing_slot_order": number | null,"parcel_id": string,"referral_agency": string | null,"referrer_email": string | null,"referrer_name": string | null,"referrer_phone": string | null,"signposting_call_required": boolean | null,"sorted_client_address_postcode": string | null,"voucher_number": string | null
                   }
                   ComputedFields: never
                   Relationships: [
-                    {
-      foreignKeyName: "public_events_new_parcel_status_fkey"
-      columns: ["last_status_event_name"]
-isOneToOne: false
-      referencedRelation: "status_order"
-      referencedColumns: ["event_name"]
-    }
+                    
                   ]
                 },"reports": {
                   Row: {

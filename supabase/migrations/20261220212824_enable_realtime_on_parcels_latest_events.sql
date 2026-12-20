@@ -1,0 +1,1 @@
+alter publication supabase_realtime add table parcels_latest_events;
