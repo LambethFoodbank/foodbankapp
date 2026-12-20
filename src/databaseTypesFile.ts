@@ -269,32 +269,6 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"parcels_latest_events": {
-                  Row: {
-                    "event_data": string | null,"event_id": string,"event_name": string,"event_timestamp": string,"is_successfully_completed": boolean,"parcel_id": string,"workflow_order": number
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "event_data"?: string | null,"event_id": string,"event_name": string,"event_timestamp": string,"is_successfully_completed": boolean,"parcel_id": string,"workflow_order": number
-                  }
-                  Update: {
-                    "event_data"?: string | null,"event_id"?: string,"event_name"?: string,"event_timestamp"?: string,"is_successfully_completed"?: boolean,"parcel_id"?: string,"workflow_order"?: number
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "parcels_latest_events_parcel_id_fkey"
-      columns: ["parcel_id"]
-isOneToOne: true
-      referencedRelation: "parcels"
-      referencedColumns: ["primary_key"]
-    },{
-      foreignKeyName: "parcels_latest_events_parcel_id_fkey"
-      columns: ["parcel_id"]
-isOneToOne: false
-      referencedRelation: "parcels_plus"
-      referencedColumns: ["parcel_id"]
-    }
-                  ]
                 },"parcels": {
                   Row: {
                     "client_id": string,"collection_centre": string | null,"collection_datetime": string | null,"created_at": string,"extra_information": string | null,"flagged_for_attention": boolean | null,"last_updated": string,"list_type": Database["public"]['Enums']["list_type"],"notes": string | null,"packing_date": string | null,"packing_slot": string | null,"primary_key": string,"referral_agency": string | null,"referrer_email": string | null,"referrer_name": string | null,"referrer_phone": string | null,"signposting_call_reasons": (string)[] | null,"signposting_call_required": boolean | null,"voucher_number": string | null
@@ -337,6 +311,32 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "packing_slots"
       referencedColumns: ["primary_key"]
+    }
+                  ]
+                },"parcels_latest_events": {
+                  Row: {
+                    "event_data": string | null,"event_id": string,"event_name": string,"event_timestamp": string,"is_successfully_completed": boolean,"parcel_id": string,"workflow_order": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "event_data"?: string | null,"event_id": string,"event_name": string,"event_timestamp": string,"is_successfully_completed": boolean,"parcel_id": string,"workflow_order": number
+                  }
+                  Update: {
+                    "event_data"?: string | null,"event_id"?: string,"event_name"?: string,"event_timestamp"?: string,"is_successfully_completed"?: boolean,"parcel_id"?: string,"workflow_order"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "parcels_latest_events_parcel_id_fkey"
+      columns: ["parcel_id"]
+isOneToOne: true
+      referencedRelation: "parcels"
+      referencedColumns: ["primary_key"]
+    },{
+      foreignKeyName: "parcels_latest_events_parcel_id_fkey"
+      columns: ["parcel_id"]
+isOneToOne: true
+      referencedRelation: "parcels_plus"
+      referencedColumns: ["parcel_id"]
     }
                   ]
                 },"profiles": {
@@ -540,13 +540,7 @@ isOneToOne: false
                   }
                   ComputedFields: never
                   Relationships: [
-                    {
-      foreignKeyName: "public_events_new_parcel_status_fkey"
-      columns: ["last_status_event_name"]
-isOneToOne: false
-      referencedRelation: "status_order"
-      referencedColumns: ["event_name"]
-    }
+                    
                   ]
                 },"reports": {
                   Row: {
