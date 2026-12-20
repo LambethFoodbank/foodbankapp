@@ -137,13 +137,10 @@ const ParcelsTable: React.FC<ParcelsTableProps> = ({
         }
     }, [areFiltersLoadingForFirstTime, fetchAndDisplayParcelsData]);
 
-    const loadCountAndDataWithTimer = (table_name?: string): void => {
+    const loadCountAndDataWithTimer = (): void => {
         if (fetchParcelsTimer.current) {
             clearTimeout(fetchParcelsTimer.current);
             fetchParcelsTimer.current = null;
-        }
-        if (table_name !== "events") {
-            setIsLoading(true);
         }
         fetchParcelsTimer.current = setTimeout(() => {
             void fetchAndDisplayParcelsData();
@@ -158,8 +155,10 @@ const ParcelsTable: React.FC<ParcelsTableProps> = ({
                 { event: "*", schema: "public", table: "parcels" },
                 () => loadCountAndDataWithTimer
             )
-            .on("postgres_changes", { event: "*", schema: "public", table: "events" }, () =>
-                loadCountAndDataWithTimer("events")
+            .on(
+                "postgres_changes",
+                { event: "*", schema: "public", table: "parcels_latest_events" },
+                () => loadCountAndDataWithTimer
             )
             .on(
                 "postgres_changes",
