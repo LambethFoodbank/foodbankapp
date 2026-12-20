@@ -108,7 +108,7 @@
     "@babel/preset-react": "^7.28.5",
     "@babel/preset-typescript": "^7.28.5",
     "@babel/types": "^7.28.5",
-    "@cypress/code-coverage": "^3.11.0",
+    "@cypress/code-coverage": "^4.1.3",
     "@jest/globals": "^29.7.0",
     "@next/bundle-analyzer": "15.5.20",
     "@snaplet/copycat": "^6.0.0",
