@@ -150,30 +150,24 @@ const ParcelsTable: React.FC<ParcelsTableProps> = ({
     useEffect(() => {
         const subscriptionChannel = supabase
             .channel("parcels-table-changes")
-            .on(
-                "postgres_changes",
-                { event: "*", schema: "public", table: "parcels" },
-                () => loadCountAndDataWithTimer
+            .on("postgres_changes", { event: "*", schema: "public", table: "parcels" }, () =>
+                loadCountAndDataWithTimer()
             )
             .on(
                 "postgres_changes",
                 { event: "*", schema: "public", table: "parcels_latest_events" },
-                () => loadCountAndDataWithTimer
+                () => loadCountAndDataWithTimer()
             )
-            .on(
-                "postgres_changes",
-                { event: "*", schema: "public", table: "families" },
-                () => loadCountAndDataWithTimer
+            .on("postgres_changes", { event: "*", schema: "public", table: "families" }, () =>
+                loadCountAndDataWithTimer()
             )
             .on(
                 "postgres_changes",
                 { event: "*", schema: "public", table: "collection_centres" },
-                () => loadCountAndDataWithTimer
+                () => loadCountAndDataWithTimer()
             )
-            .on(
-                "postgres_changes",
-                { event: "*", schema: "public", table: "clients" },
-                () => loadCountAndDataWithTimer
+            .on("postgres_changes", { event: "*", schema: "public", table: "clients" }, () =>
+                loadCountAndDataWithTimer()
             )
             .subscribe((status, err) => {
                 if (subscriptionStatusRequiresErrorMessage(status, err, "parcels and related")) {
