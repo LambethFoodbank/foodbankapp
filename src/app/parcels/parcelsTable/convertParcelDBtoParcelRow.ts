@@ -74,6 +74,7 @@ const convertParcelDbtoParcelRow = async (
                 referrerEmail: parcel.referrer_email,
                 referrerPhone: parcel.referrer_phone,
                 packingDate: parcel.packing_date ? new Date(parcel.packing_date) : null,
+                lastUpdated: parcel.last_updated,
                 iconsColumn: {
                     flaggedForAttention: parcel.flagged_for_attention ?? false,
                     requiresFollowUpPhoneCall: parcel.signposting_call_required ?? false,

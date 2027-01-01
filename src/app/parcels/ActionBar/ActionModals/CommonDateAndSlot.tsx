@@ -60,13 +60,17 @@ export const packingDateOrSlotUpdate = async (
         return [];
     }
 
+    const lastUpdatedFilters = parcels
+        .map(
+            (parcel) =>
+                `and(primary_key.eq.${parcel.parcelId},last_updated.eq.${JSON.stringify(parcel.lastUpdated)})`
+        )
+        .join(",");
+
     const { data: updatedParcels, error: updateError } = await supabase
         .from("parcels")
         .update(fieldToUpdate)
-        .in(
-            "primary_key",
-            parcels.map((parcel) => parcel.parcelId)
-        )
+        .or(lastUpdatedFilters)
         .select(
             "primary_key, client_id, packing_date, packing_slot, voucher_number, collection_centre, collection_datetime, last_updated"
         );

@@ -48,6 +48,7 @@ const sampleProcessingData: DbParcelRow[] = [
         created_at: "2023-12-31T12:00:00+00:00",
         client_is_active: true,
         client_delivery_instructions: "SOME_DELIVERY_INSTRUCTIONS",
+        last_updated: "2023-08-04T13:30:00+00:00",
         list_type: "regular",
         referrer_email: "example@example.com",
         referrer_name: "John Smith",
@@ -108,6 +109,7 @@ describe("Parcels Page", () => {
                     referrerName: "John Smith",
                     referrerPhone: "0987 654321",
                     packingDate: new Date("2023-08-04T13:30:00+00:00"),
+                    lastUpdated: "2023-08-04T13:30:00+00:00",
                     iconsColumn: {
                         flaggedForAttention: false,
                         requiresFollowUpPhoneCall: true,

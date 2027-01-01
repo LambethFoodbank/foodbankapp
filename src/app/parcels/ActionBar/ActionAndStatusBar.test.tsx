@@ -62,6 +62,7 @@ export const mockData: ParcelsTableRow[] = [
             workflowOrder: 1,
         },
         packingDate: new Date(),
+        lastUpdated: "2023-12-31T12:00:00+00:00",
         packingSlot: "AM",
         parcelId: "123456789",
         iconsColumn: {
@@ -101,6 +102,7 @@ export const mockData: ParcelsTableRow[] = [
             workflowOrder: 2,
         },
         packingDate: new Date(),
+        lastUpdated: "2023-12-31T12:00:00+00:00",
         packingSlot: "PM",
         parcelId: "123456aaaa789",
         iconsColumn: {
