@@ -86,11 +86,19 @@ const DateChangeModal: React.FC<ActionModalProps> = (props) => {
         }
         const newPackingDate = getDbDate(dayjs(date));
 
-        const packingDateUpdateErrors = await Promise.all(
-            props.selectedParcels.map((parcel) => {
-                return packingDateOrSlotUpdate("packingDate", newPackingDate, parcel);
-            })
+        const packingDateUpdateErrors = await packingDateOrSlotUpdate(
+            "packingDate",
+            newPackingDate,
+            props.selectedParcels
         );
+
+        if (
+            packingDateUpdateErrors.some(
+                (packingDateUpdateError) => packingDateUpdateError.error === null
+            )
+        ) {
+            props.postSuccessCallback();
+        }
 
         if (
             !packingDateUpdateErrors.every(
@@ -104,7 +112,6 @@ const DateChangeModal: React.FC<ActionModalProps> = (props) => {
             );
         } else {
             setSuccessMessage(`Packing Date Changed to ${newPackingDate}`);
-            props.postSuccessCallback();
 
             // Auto-close the modal after 3 seconds
             setTimeout(() => {
