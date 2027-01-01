@@ -137,7 +137,7 @@ const ParcelsTable: React.FC<ParcelsTableProps> = ({
         }
     }, [areFiltersLoadingForFirstTime, fetchAndDisplayParcelsData]);
 
-    const loadCountAndDataWithTimer = (): void => {
+    const loadCountAndDataWithTimer = useCallback((): void => {
         if (fetchParcelsTimer.current) {
             clearTimeout(fetchParcelsTimer.current);
             fetchParcelsTimer.current = null;
@@ -145,7 +145,7 @@ const ParcelsTable: React.FC<ParcelsTableProps> = ({
         fetchParcelsTimer.current = setTimeout(() => {
             void fetchAndDisplayParcelsData();
         }, 500);
-    };
+    }, [fetchAndDisplayParcelsData]);
 
     useEffect(() => {
         const subscriptionChannel = supabase
@@ -178,9 +178,13 @@ const ParcelsTable: React.FC<ParcelsTableProps> = ({
             });
 
         return () => {
+            if (fetchParcelsTimer.current) {
+                clearTimeout(fetchParcelsTimer.current);
+                fetchParcelsTimer.current = null;
+            }
             void supabase.removeChannel(subscriptionChannel);
         };
-    });
+    }, [loadCountAndDataWithTimer, setFetchErrorMessage]);
 
     useEffect(() => {
         if (rowClickErrorMessage) {

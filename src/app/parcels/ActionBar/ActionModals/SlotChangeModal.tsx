@@ -106,11 +106,19 @@ const SlotChangeModal: React.FC<ActionModalProps> = (props) => {
             setWarningMessage("Please choose a valid packing slot.");
             return;
         }
-        const packingSlotUpdateErrors = await Promise.all(
-            props.selectedParcels.map((parcel) => {
-                return packingDateOrSlotUpdate("packingSlot", slot, parcel);
-            })
+        const packingSlotUpdateErrors = await packingDateOrSlotUpdate(
+            "packingSlot",
+            slot,
+            props.selectedParcels
         );
+
+        if (
+            packingSlotUpdateErrors.some(
+                (packingSlotUpdateError) => packingSlotUpdateError.error === null
+            )
+        ) {
+            props.postSuccessCallback();
+        }
 
         const newPackingSlotText: string =
             packingSlots.find((packingSlot) => packingSlot[1] === slot)?.at(0) ?? "";
@@ -127,7 +135,6 @@ const SlotChangeModal: React.FC<ActionModalProps> = (props) => {
             );
         } else {
             setSuccessMessage(`Packing Slot Changed to ${newPackingSlotText}`);
-            props.postSuccessCallback();
 
             // Auto-close the modal after 3 seconds
             setTimeout(() => {

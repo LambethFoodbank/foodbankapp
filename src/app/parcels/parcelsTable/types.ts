@@ -40,6 +40,7 @@ export interface ParcelsTableRow {
         requiresFollowUpPhoneCall: boolean;
     };
     packingDate: Date | null;
+    lastUpdated: string;
     createdAt: Date | null;
     clientIsActive: boolean;
     email: string | null;
